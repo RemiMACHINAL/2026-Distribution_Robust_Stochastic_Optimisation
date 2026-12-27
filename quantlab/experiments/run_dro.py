@@ -14,6 +14,7 @@ import argparse
 from quantlab.allocation.cvar_dro import CVaRDRO, CVaRSAA
 from quantlab.allocation.equal_weight import EqualWeight
 from quantlab.allocation.markowitz import Markowitz
+from quantlab.data.universe import PORTFOLIOS
 from quantlab.experiments.calibration import CalibratedStrategy
 from quantlab.experiments.runner import run_experiment
 from quantlab.models.empirical import EmpiricalEstimator
@@ -55,4 +56,8 @@ CONFIG = {"alpha": ALPHA, "rho": RHO, "eps_grid": EPS_GRID, "nu_grid": NU_GRID, 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--windows", type=int, nargs="+", default=[156])
-    run_experiment("nocontext_global12", make_strategies, ap.parse_args().windows, CONFIG)
+    ap.add_argument("--portfolio", choices=sorted(PORTFOLIOS), default="global12")
+    args = ap.parse_args()
+    # dossier de resultats : nocontext_<portefeuille> (nocontext_global12 par defaut)
+    run_experiment(f"nocontext_{args.portfolio}", make_strategies, args.windows, CONFIG,
+                   tickers=PORTFOLIOS[args.portfolio])

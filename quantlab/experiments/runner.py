@@ -33,16 +33,16 @@ C_BPS = 0.0  # couts de transaction nuls
 FIRST_DECISION = "2011-12-30"
 
 
-def run_experiment(name, make_strategies, windows, config, with_contexts=False):
+def run_experiment(name, make_strategies, windows, config, with_contexts=False, tickers=TICKERS):
     """Backteste les strategies de make_strategies() pour chaque fenetre de ``windows``.
 
     make_strategies est une fonction qui renvoie une liste de strategies neuves (on en cree
     de nouvelles pour chaque fenetre). ``config`` (parametres de l'experience) est enregistre
-    avec chaque resultat. Renvoie le tableau des metriques (une ligne par fenetre et par strategie).
+    avec chaque resultat. ``tickers`` : actifs du portefeuille (GLOBAL_12 par defaut). Renvoie le tableau des metriques (une ligne par fenetre et par strategie).
     """
-    data = load_market_data(TICKERS, START, END, FREQ, with_contexts=with_contexts)
+    data = load_market_data(tickers, START, END, FREQ, with_contexts=with_contexts)
     print(f"Donnees : {data.dates[0].date()} -> {data.dates[-1].date()}, {len(data.dates)} semaines")
-    config = {"tickers": TICKERS, "start": START, "end": END, "freq": FREQ, "windows": list(windows),
+    config = {"tickers": tickers, "start": START, "end": END, "freq": FREQ, "windows": list(windows),
               "rebalance_every": REBALANCE_EVERY, "c_bps": C_BPS, "first_decision": FIRST_DECISION,
               "contexts": None if data.contexts is None else list(data.contexts.columns), **config}
     out_root = RESULTS_DIR / name

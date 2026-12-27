@@ -40,6 +40,15 @@ python -m quantlab.experiments.run_reference --windows 104 156 260   # VSS, EVPI
 python -m quantlab.experiments.make_figures --out pdf/RENDU_FINAL/figures
 ```
 
+Second portefeuille (ALT_12, aucun titre commun avec GLOBAL_12), cité en section 6.6 du rapport :
+
+```bash
+python -m quantlab.experiments.run_dro --windows 104 156 260 --portfolio alt12
+python -m quantlab.experiments.run_contextual --windows 104 156 260 --portfolio alt12
+```
+
+Les résultats vont dans `results/nocontext_alt12/` et `results/contextual_alt12/`.
+
 Aucun générateur aléatoire n'est utilisé : les résultats sont déterministes. Les résultats sont
 écrits dans `results/` (CSV, parquet, et `meta.json` avec les hyperparamètres choisis à chaque date).
 

@@ -18,6 +18,7 @@ import itertools
 
 from quantlab.allocation.cvar_dro import CVaRSAA
 from quantlab.allocation.equal_weight import EqualWeight
+from quantlab.data.universe import PORTFOLIOS
 from quantlab.experiments.calibration import CalibratedStrategy
 from quantlab.experiments.run_dro import ALPHA, EPS_GRID, RHO, dro
 from quantlab.experiments.runner import run_experiment
@@ -52,4 +53,8 @@ CONFIG = {"alpha": ALPHA, "rho": RHO, "eps_grid": EPS_GRID, "k_frac_grid": K_FRA
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--windows", type=int, nargs="+", default=[156])
-    run_experiment("contextual_global12", make_strategies, ap.parse_args().windows, CONFIG, with_contexts=True)
+    ap.add_argument("--portfolio", choices=sorted(PORTFOLIOS), default="global12")
+    args = ap.parse_args()
+    # dossier de resultats : contextual_<portefeuille> (contextual_global12 par defaut)
+    run_experiment(f"contextual_{args.portfolio}", make_strategies, args.windows, CONFIG, with_contexts=True,
+                   tickers=PORTFOLIOS[args.portfolio])

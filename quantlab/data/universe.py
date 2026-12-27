@@ -47,6 +47,21 @@ GLOBAL_12 = (
     "SIE.DE",                    # industrie
 )
 
+# Second portefeuille, pour verifier les conclusions : aucun titre commun avec GLOBAL_12,
+# memes 6 devises, plus cyclique (banques, luxe, semi-conducteurs, industrie) et plus volatil.
+ALT_12 = (
+    "MSFT", "ASML.AS",           # tech
+    "GS", "BNP.PA", "HSBA.L",    # finance
+    "TD.TO",                     # finance (Canada)
+    "NOVN.SW",                   # sante
+    "CVX",                       # energie
+    "KO", "MC.PA",               # consommation
+    "CAT", "6758.T",             # industrie, electronique
+)
+
+# Portefeuilles disponibles dans les scripts (option --portfolio)
+PORTFOLIOS = {"global12": GLOBAL_12, "alt12": ALT_12}
+
 # Paire de change Yahoo donnant le prix d'une unite de devise locale en USD.
 FX_TICKERS = {
     "EUR": "EURUSD=X",
