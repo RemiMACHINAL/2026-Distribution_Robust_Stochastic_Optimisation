@@ -1,13 +1,13 @@
 """Estimateurs contextuels : loi empirique ponderee selon le contexte courant [4, 3.2].
 
 Les rendements passes xi_t sont conserves, mais leur poids w_t depend de la proximite entre
-le contexte gamma_t associe a xi_t et le contexte courant gamma_bar (rapport, equation 6).
+le contexte gamma_t associe a xi_t et le contexte courant gamma_bar (rapport final, equation 1).
 Les poids ne dependent que des contextes, jamais des rendements ; ils sont positifs et
 somment a 1. Avec des poids uniformes 1/N, on retrouve la loi empirique : le meme
-allocateur SAA / DRO-LP s'applique (rapport section 7, remarque 7).
+allocateur SAA / DRO-LP s'applique (rapport final, section 4).
 
 Paires et contexte courant : DataView.context_pairs (gamma_t = F_(t-1), gamma_bar = F_(t_d)).
-Standardisation (rapport, remarque 5) : moyenne et ecart-type des gamma_t de la fenetre
+Standardisation (rapport final, section 4) : moyenne et ecart-type des gamma_t de la fenetre
 uniquement, appliques aux gamma_t ET a gamma_bar. Distance : euclidienne sur les contextes
 standardises.
 

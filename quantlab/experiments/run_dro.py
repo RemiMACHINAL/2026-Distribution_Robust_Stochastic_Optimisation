@@ -21,7 +21,7 @@ from quantlab.models.empirical import EmpiricalEstimator
 from quantlab.models.shrinkage import ShrinkageMomentsEstimator
 from quantlab.strategies.composed import ComposedStrategy
 
-ALPHA, RHO = 0.2, 10.0  # niveau de CVaR et poids de la CVaR, comme dans [1] (rapport section 8)
+ALPHA, RHO = 0.2, 10.0  # niveau de CVaR et poids de la CVaR, comme dans [1] (rapport final, section 5.2)
 EPS_GRID = (0.0, 1e-4, 2.5e-4, 5e-4, 1e-3, 2.5e-3, 5e-3, 1e-2)  # rayons epsilon candidats
 NU_GRID = (1.0, 2.5, 5.0, 10.0, 25.0, 50.0, 100.0, 250.0)  # aversions au risque nu candidates
 EPS_FIXED = (1e-4, 1e-3, 2.5e-3, 1e-2)  # DRO a epsilon fixe : courbe de sensibilite (sans calibration)

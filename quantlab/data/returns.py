@@ -1,6 +1,6 @@
 """Conversion des prix en USD, echantillonnage hebdomadaire et calcul des rendements simples.
 
-Regles d'alignement (a reprendre dans le rapport) :
+Regles d'alignement (rapport final, section 5.1) :
 1. Conversion de change quotidienne : prix_USD(t) = prix_local(t) * FX(t), ou FX(t) est le
    prix d'une unite de devise locale en USD le MEME jour. Si le taux manque ce jour-la, on
    prend le dernier taux connu (report vers l'avant seulement, jamais vers l'arriere, au plus

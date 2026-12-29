@@ -1,4 +1,4 @@
-"""Programmes lineaires mean-CVaR : SAA et DRO Wasserstein (rapport, sections 3 a 5 et 7).
+"""Programmes lineaires mean-CVaR : SAA et DRO Wasserstein (rapport final, sections 2 a 4).
 
 Ce fichier construit les donnees (c, A_ub, b_ub, A_eq, b_eq, bornes) du LP a resoudre ; la
 resolution elle-meme est faite par solvers/highs.py.
@@ -23,10 +23,10 @@ support non borne) [1, corollaire 5.1]. Variables z = [x, eta, lambda, s] :
                  (1 + rho/alpha) x_i - lambda <= 0      pour tout actif i
                  somme des x = 1, x >= 0, lambda >= 0 ; eta et s libres.
 La contrainte de Lipschitz vient de |a_k| x_i <= lambda ; seule k = 2 est active car
-|a2| > |a1| (rapport, remarque 2).
+|a2| > |a1| (rapport final, section 3).
 
 Taille du DRO-LP : d + N + 2 variables et 2N + d + 1 contraintes, quel que soit epsilon
-[1, remarque 5.5]. eta est place hors du sup (rapport, remarque 1), comme dans [1, 7.1].
+[1, remarque 5.5]. eta est place hors du sup (rapport final, section 3), comme dans [1, 7.1].
 """
 
 import numpy as np

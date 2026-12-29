@@ -1,4 +1,4 @@
-"""Tests du LP mean-CVaR SAA / DRO (rapport, sections 3 a 7).
+"""Tests du LP mean-CVaR SAA / DRO (rapport final, sections 2 a 4).
 
 On verifie les proprietes theoriques du rapport : egalite SAA / DRO pour epsilon = 0,
 portefeuille equipondere pour epsilon grand, proposition 1 (DRO = SAA + penalite sur le plus
@@ -162,7 +162,7 @@ def test_9b_saa_value_equals_mean_plus_rho_cvar(belief):
 
 
 def test_lp_size_matches_report():
-    """Le DRO-LP a d + N + 2 variables et 2N + d + 1 contraintes (rapport, section 5)."""
+    """Le DRO-LP a d + N + 2 variables et 2N + d + 1 contraintes (rapport final, section 3)."""
     lp = build_mean_cvar_lp(np.zeros((10, 3)) + 0.01, np.full(10, 0.1), ALPHA, RHO, 0.1)
     assert len(lp["c"]) == 3 + 10 + 2
     assert lp["A_ub"].shape[0] + lp["A_eq"].shape[0] == 2 * 10 + 3 + 1

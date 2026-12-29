@@ -1,8 +1,8 @@
 """Couts de transaction proportionnels au turnover.
 
 Ils sont appliques par le backtest au moment du rebalancement, jamais dans le modele
-d'optimisation (limite a mentionner dans le rapport). Les experiences utilisent des couts
-nuls (c_bps = 0).
+d'optimisation (rapport final, section 7). Les experiences utilisent des couts nuls
+(c_bps = 0) ; des couts non nuls sont appliques apres coup dans experiments/robustness.py.
 """
 
 from quantlab.portfolio.drift import turnover

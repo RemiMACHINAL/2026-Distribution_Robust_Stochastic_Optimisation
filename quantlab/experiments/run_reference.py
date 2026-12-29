@@ -1,4 +1,4 @@
-"""Solutions de reference et verifications numeriques (rapport final, section 7).
+"""Solutions de reference et verifications numeriques (rapport final, sections 6.2 et 6.3).
 
 Ce script ne change aucune strategie des experiences 1 a 3 : il relit les memes donnees et
 les memes dates de decision, puis calcule a chaque date de decision :

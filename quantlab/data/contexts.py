@@ -5,7 +5,7 @@ DataView.context_pairs ; ce fichier ne construit que F_t, de facon CAUSALE : cha
 datee t n'utilise que des donnees datees au plus t (fenetres glissantes tournees vers le
 passe, report vers l'avant uniquement).
 
-Les six variables (rapport, section 8) :
+Les six variables (rapport final, section 5.1) :
 - spx_ret_4w  : rendement du S&P 500 (^GSPC) sur les 4 dernieres semaines ;
 - dax_ret_4w  : rendement du DAX (^GDAXI) sur 4 semaines (marche europeen ; l'Euro Stoxx 50
   n'est disponible sur Yahoo qu'a partir de mars 2007, trop tard pour la fenetre N = 260) ;

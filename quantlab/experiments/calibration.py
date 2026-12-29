@@ -8,7 +8,8 @@ Schema, a chaque date de decision et A L'INTERIEUR de la fenetre d'estimation de
     - pour chaque candidat de la grille : decision sur le bloc d'entrainement, puis portefeuille
       tenu sans rebalancement (derive buy-and-hold, comme dans le backtest) sur le bloc de
       validation ;
-    - critere : ratio de Sharpe des rendements de validation mis bout a bout ;
+    - critere : ratio de Sharpe des rendements de validation mis bout a bout (par defaut), ou
+      toute autre fonction ``score`` de ces rendements (plus grand = meilleur) ;
     - en cas d'egalite : le premier candidat de la grille.
 
 Puis la strategie est reestimee sur toute la fenetre avec le candidat retenu.
@@ -43,21 +44,23 @@ class CalibratedStrategy:
 
     make_strategy(valeur) construit la strategie correspondant a un candidat de la grille.
     param_name est le nom sous lequel la valeur choisie est enregistree dans les resultats.
+    score(r) note les rendements de validation r (plus grand = meilleur) ; par defaut le Sharpe.
     """
 
-    def __init__(self, name, make_strategy, grid, param_name, n_folds=4, block=8):
+    def __init__(self, name, make_strategy, grid, param_name, n_folds=4, block=8, score=sharpe_ratio):
         self.name = name
         self.make_strategy = make_strategy
         self.grid = list(grid)
         self.param_name = param_name
         self.n_folds = n_folds
         self.block = block
+        self.score = score
         self.chosen = None  # valeur retenue a la derniere decision
-        self.best_score = None  # son Sharpe de validation
+        self.best_score = None  # son score de validation (Sharpe par defaut)
         self.inner = None  # strategie reestimee sur toute la fenetre
 
     def validation_scores(self, view):
-        """Sharpe de validation de chaque candidat de la grille (meme ordre que la grille)."""
+        """Score de validation de chaque candidat de la grille (meme ordre que la grille)."""
         R = view.returns_array()
         splits = validation_splits(len(view), self.n_folds, self.block)
         scores = []
@@ -67,7 +70,7 @@ class CalibratedStrategy:
                 w = self.make_strategy(value).decide(view.subview(a, b))  # decision sur l'entrainement
                 r, _ = buy_and_hold(w, R[c:e])  # rendements sur le bloc de validation
                 r_val.append(r)
-            scores.append(sharpe_ratio(np.concatenate(r_val)))
+            scores.append(self.score(np.concatenate(r_val)))
         return scores
 
     def decide(self, view):
@@ -84,5 +87,6 @@ class CalibratedStrategy:
         """Parametres de la strategie retenue, valeur choisie et son Sharpe de validation."""
         out = self.inner.describe() if self.inner is not None else {}
         out[self.param_name] = self.chosen
-        out["val_sharpe"] = self.best_score
+        # nom de la cle : val_sharpe pour le critere par defaut, val_score sinon
+        out["val_sharpe" if self.score is sharpe_ratio else "val_score"] = self.best_score
         return out

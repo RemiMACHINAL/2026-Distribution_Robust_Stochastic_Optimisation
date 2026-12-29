@@ -4,7 +4,7 @@ UNIVERSE associe chaque ticker Yahoo a sa devise de cotation (GBp = pence, conve
 GBP / 100). L'ordre des tickers est celui du cache data/cache/universe_close.parquet : le
 changer provoquerait un nouveau telechargement (et donc des prix legerement differents).
 
-Biais du survivant (a mentionner dans le rapport) : l'univers est choisi en 2026, parmi des
+Biais du survivant (rapport final, section 7) : l'univers est choisi en 2026, parmi des
 entreprises qui existent et sont cotees aujourd'hui ; leur selection utilise donc une
 information posterieure au debut du backtest.
 """

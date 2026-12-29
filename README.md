@@ -49,7 +49,18 @@ python -m quantlab.experiments.run_contextual --windows 104 156 260 --portfolio 
 
 Les résultats vont dans `results/nocontext_alt12/` et `results/contextual_alt12/`.
 
-Aucun générateur aléatoire n'est utilisé : les résultats sont déterministes. Les résultats sont
+Robustesse (section 6.7 du rapport), à lancer après les commandes précédentes :
+
+```bash
+python -m quantlab.experiments.run_meancvar_calibration --portfolio global12   # calibration sur le coût mean-CVaR
+python -m quantlab.experiments.run_meancvar_calibration --portfolio alt12
+python -m quantlab.experiments.robustness   # coûts de transaction et tests bootstrap (graine fixée)
+```
+
+Résultats : `results/meancvar_calib_<portefeuille>/`, `results/robustness/costs.csv` et
+`results/robustness/significance.csv`.
+
+Les expériences n'utilisent aucun générateur aléatoire : leurs résultats sont déterministes. Seul le bootstrap de `robustness` tire au hasard, avec une graine fixée (`SEED = 0`). Les résultats sont
 écrits dans `results/` (CSV, parquet, et `meta.json` avec les hyperparamètres choisis à chaque date).
 
 | Élément du rapport | Script | Fichier produit |

@@ -1,6 +1,6 @@
 """Metriques de performance hors echantillon, calculees a partir des rendements et des poids.
 
-Conventions (a rappeler dans le rapport) :
+Conventions (rapport final, section 5.3) :
 - rendements simples par semaine ; periods_per_year = 52 ;
 - rendement annualise = moyenne arithmetique * 52 ;
 - volatilite annualisee = ecart-type (ddof = 1) * racine(52) ;

@@ -2,8 +2,8 @@
 
 Le critere optimise est  E[perte] + rho * CVaR_alpha(perte), avec perte = - rendement du
 portefeuille. La version contextuelle utilise exactement le meme code : seuls les poids w_t
-du Belief changent (rapport, remarque 7). Les scenarios de poids nul sont retires avant la
-resolution (cas du kNN, remarque 8) ; cela ne change ni la valeur optimale ni la solution.
+du Belief changent (rapport final, section 4). Les scenarios de poids nul sont retires avant la
+resolution (cas du kNN) ; cela ne change ni la valeur optimale ni la solution.
 """
 
 from dataclasses import dataclass
@@ -27,7 +27,7 @@ class MeanCVaRSolution:
 
 
 class CVaRDRO:
-    """Allocateur mean-CVaR Wasserstein-DRO (DRO-LP, rapport section 5) de rayon epsilon.
+    """Allocateur mean-CVaR Wasserstein-DRO (DRO-LP, rapport final, section 3) de rayon epsilon.
 
     Par la proposition 1 du rapport, il equivaut a SAA + epsilon * (1 + rho/alpha) * max_i x_i :
     la robustesse penalise la concentration sur un seul actif.
@@ -70,7 +70,7 @@ class CVaRDRO:
 class CVaRSAA(CVaRDRO):
     """Allocateur mean-CVaR SAA : minimise la moyenne ponderee de l(x, eta, xi_t).
 
-    C'est le benchmark du rapport (section 3) : meme LP que la DRO, mais sans lambda.
+    C'est le benchmark du rapport final (section 2.3) : meme LP que la DRO, mais sans lambda.
     """
 
     def __init__(self, alpha=0.2, rho=10.0):
