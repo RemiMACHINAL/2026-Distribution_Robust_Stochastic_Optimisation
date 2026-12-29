@@ -1,0 +1,14 @@
+Donnees : 2007-01-12 -> 2026-11-27, 1038 semaines
+N=104 SAA                Sharpe=0.747 ret=10.876% vol=14.559% CVaR20=0.0258 maxw=0.403 (1 s)
+N=104 DRO                Sharpe=0.802 ret=11.638% vol=14.504% CVaR20=0.0259 maxw=0.309 (12 s)
+N=104 kNN-SAA            Sharpe=0.962 ret=14.528% vol=15.103% CVaR20=0.0260 maxw=0.444 (5 s)
+N=104 kNN-DRO            Sharpe=1.021 ret=15.327% vol=15.013% CVaR20=0.0260 maxw=0.299 (36 s)
+N=156 SAA                Sharpe=0.836 ret=11.910% vol=14.255% CVaR20=0.0251 maxw=0.397 (1 s)
+N=156 DRO                Sharpe=0.833 ret=11.548% vol=13.861% CVaR20=0.0248 maxw=0.266 (21 s)
+N=156 kNN-SAA            Sharpe=0.790 ret=11.995% vol=15.181% CVaR20=0.0262 maxw=0.454 (6 s)
+N=156 kNN-DRO            Sharpe=0.884 ret=13.490% vol=15.262% CVaR20=0.0269 maxw=0.322 (37 s)
+N=260 SAA                Sharpe=0.952 ret=13.501% vol=14.176% CVaR20=0.0243 maxw=0.398 (2 s)
+N=260 DRO                Sharpe=0.968 ret=13.664% vol=14.110% CVaR20=0.0243 maxw=0.284 (44 s)
+N=260 kNN-SAA            Sharpe=0.945 ret=14.026% vol=14.847% CVaR20=0.0242 maxw=0.423 (7 s)
+N=260 kNN-DRO            Sharpe=0.918 ret=13.802% vol=15.041% CVaR20=0.0251 maxw=0.323 (51 s)
+Resultats : /home/cytech/GITHUB-PROJECT/2026-Distribution_Robust_Stochastic_Optimisation/results/meancvar_calib_alt12

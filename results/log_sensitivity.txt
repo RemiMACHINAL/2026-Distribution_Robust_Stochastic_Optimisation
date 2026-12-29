@@ -1,0 +1,50 @@
+=== alpha = 0.05, rho = 10.0
+Donnees : 2007-01-12 -> 2026-11-27, 1038 semaines
+N=156 SAA                Sharpe=0.957 ret=12.373% vol=12.926% CVaR20=0.0229 maxw=0.459 (1 s)
+N=156 DRO                Sharpe=0.916 ret=11.562% vol=12.627% CVaR20=0.0228 maxw=0.213 (15 s)
+N=156 kNN-SAA            Sharpe=0.904 ret=13.312% vol=14.721% CVaR20=0.0257 maxw=0.476 (4 s)
+N=156 kNN-DRO            Sharpe=0.871 ret=12.416% vol=14.259% CVaR20=0.0255 maxw=0.309 (33 s)
+Resultats : /home/cytech/GITHUB-PROJECT/2026-Distribution_Robus_Stochastic_Optimisation/results/sensitivity_a0.05_r10
+=== alpha = 0.1, rho = 10.0
+Donnees : 2007-01-12 -> 2026-11-27, 1038 semaines
+N=156 SAA                Sharpe=0.869 ret=10.690% vol=12.307% CVaR20=0.0223 maxw=0.392 (1 s)
+N=156 DRO                Sharpe=1.015 ret=12.465% vol=12.285% CVaR20=0.0219 maxw=0.204 (15 s)
+N=156 kNN-SAA            Sharpe=0.860 ret=12.210% vol=14.195% CVaR20=0.0249 maxw=0.433 (4 s)
+N=156 kNN-DRO            Sharpe=0.792 ret=10.770% vol=13.600% CVaR20=0.0242 maxw=0.291 (30 s)
+Resultats : /home/cytech/GITHUB-PROJECT/2026-Distribution_Robus_Stochastic_Optimisation/results/sensitivity_a0.1_r10
+=== alpha = 0.2, rho = 10.0
+Donnees : 2007-01-12 -> 2026-11-27, 1038 semaines
+N=156 SAA                Sharpe=0.880 ret=10.723% vol=12.180% CVaR20=0.0217 maxw=0.368 (1 s)
+N=156 DRO                Sharpe=0.964 ret=11.762% vol=12.201% CVaR20=0.0219 maxw=0.213 (16 s)
+N=156 kNN-SAA            Sharpe=0.965 ret=13.461% vol=13.948% CVaR20=0.0236 maxw=0.412 (4 s)
+N=156 kNN-DRO            Sharpe=0.954 ret=13.117% vol=13.754% CVaR20=0.0237 maxw=0.301 (29 s)
+Resultats : /home/cytech/GITHUB-PROJECT/2026-Distribution_Robus_Stochastic_Optimisation/results/sensitivity_a0.2_r10
+=== alpha = 0.3, rho = 10.0
+Donnees : 2007-01-12 -> 2026-11-27, 1038 semaines
+N=156 SAA                Sharpe=0.894 ret=10.917% vol=12.215% CVaR20=0.0218 maxw=0.359 (1 s)
+N=156 DRO                Sharpe=0.934 ret=11.512% vol=12.323% CVaR20=0.0223 maxw=0.200 (17 s)
+N=156 kNN-SAA            Sharpe=0.915 ret=12.811% vol=14.000% CVaR20=0.0243 maxw=0.417 (4 s)
+N=156 kNN-DRO            Sharpe=0.829 ret=11.469% vol=13.842% CVaR20=0.0243 maxw=0.281 (29 s)
+Resultats : /home/cytech/GITHUB-PROJECT/2026-Distribution_Robus_Stochastic_Optimisation/results/sensitivity_a0.3_r10
+=== alpha = 0.2, rho = 1.0
+Donnees : 2007-01-12 -> 2026-11-27, 1038 semaines
+N=156 SAA                Sharpe=0.882 ret=10.773% vol=12.212% CVaR20=0.0219 maxw=0.358 (1 s)
+N=156 DRO                Sharpe=1.004 ret=12.458% vol=12.402% CVaR20=0.0222 maxw=0.201 (16 s)
+N=156 kNN-SAA            Sharpe=0.925 ret=14.130% vol=15.281% CVaR20=0.0263 maxw=0.483 (4 s)
+N=156 kNN-DRO            Sharpe=0.993 ret=14.338% vol=14.439% CVaR20=0.0249 maxw=0.326 (30 s)
+Resultats : /home/cytech/GITHUB-PROJECT/2026-Distribution_Robus_Stochastic_Optimisation/results/sensitivity_a0.2_r1
+=== alpha = 0.2, rho = 5.0
+Donnees : 2007-01-12 -> 2026-11-27, 1038 semaines
+N=156 SAA                Sharpe=0.880 ret=10.730% vol=12.192% CVaR20=0.0218 maxw=0.369 (1 s)
+N=156 DRO                Sharpe=0.984 ret=12.034% vol=12.229% CVaR20=0.0219 maxw=0.206 (15 s)
+N=156 kNN-SAA            Sharpe=0.940 ret=13.450% vol=14.304% CVaR20=0.0243 maxw=0.415 (4 s)
+N=156 kNN-DRO            Sharpe=0.965 ret=13.253% vol=13.737% CVaR20=0.0237 maxw=0.313 (29 s)
+Resultats : /home/cytech/GITHUB-PROJECT/2026-Distribution_Robus_Stochastic_Optimisation/results/sensitivity_a0.2_r5
+=== alpha = 0.2, rho = 20.0
+Donnees : 2007-01-12 -> 2026-11-27, 1038 semaines
+N=156 SAA                Sharpe=0.882 ret=10.752% vol=12.190% CVaR20=0.0218 maxw=0.370 (1 s)
+N=156 DRO                Sharpe=0.963 ret=11.777% vol=12.228% CVaR20=0.0219 maxw=0.206 (15 s)
+N=156 kNN-SAA            Sharpe=0.913 ret=12.334% vol=13.515% CVaR20=0.0235 maxw=0.410 (4 s)
+N=156 kNN-DRO            Sharpe=1.020 ret=13.978% vol=13.703% CVaR20=0.0234 maxw=0.292 (29 s)
+Resultats : /home/cytech/GITHUB-PROJECT/2026-Distribution_Robus_Stochastic_Optimisation/results/sensitivity_a0.2_r20
+Synthese : /home/cytech/GITHUB-PROJECT/2026-Distribution_Robus_Stochastic_Optimisation/results/sensitivity_N156_summary.csv
